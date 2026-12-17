@@ -64,7 +64,9 @@ DeviceProcessEvents
 | where FileName in~ ("powershell.exe", "pwsh.exe")
 | extend Cmd = tolower(ProcessCommandLine)
 | where Cmd matches regex @"(^|\s)(-|/)(enc|encodedcommand)(\s|$)"
-    or Cmd has_any ("downloadstring", "downloadfile", "invoke-webrequest")
+    or Cmd contains "downloadstring"
+    or Cmd contains "downloadfile"
+    or Cmd contains "invoke-webrequest"
 | project Timestamp, DeviceName, AccountName, FileName,
           InitiatingProcessFileName, ProcessCommandLine
 | order by Timestamp desc

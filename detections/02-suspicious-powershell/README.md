@@ -63,7 +63,7 @@ This example assumes a normalized `DeviceProcessEvents` table. Adapt field names
 DeviceProcessEvents
 | where FileName in~ ("powershell.exe", "pwsh.exe")
 | extend Cmd = tolower(ProcessCommandLine)
-| where Cmd matches regex @"(^|\\s)(-|/)(enc|encodedcommand)(\\s|$)"
+| where Cmd matches regex @"(^|\s)(-|/)(enc|encodedcommand)(\s|$)"
     or Cmd has_any ("downloadstring", "downloadfile", "invoke-webrequest")
 | project Timestamp, DeviceName, AccountName, FileName,
           InitiatingProcessFileName, ProcessCommandLine

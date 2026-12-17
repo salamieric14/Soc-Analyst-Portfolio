@@ -108,9 +108,12 @@ Record corroborating evidence and benign explanations before assigning severity 
 ## 8. Validation record
 
 - **Rule status:** Experimental, lab exercise.
-- **Test method:** Review the synthetic cases in Section 4 against the stated match condition.
+- **Synthetic logic check:** Evaluated six fictional process-creation examples against the encoded-flag and download-string conditions represented by the Sigma and KQL logic. Both logic checks matched the expected outcome for all six examples (6/6).
+- **Coverage:** Encoded command flag (match), download-related command (match), routine `Get-Service` command (no match), download-related text in a script filename (match/false positive), authorized encoded deployment command (match for analyst review), and a non-PowerShell process (no match).
+- **Interpretation:** The filename and authorized deployment examples are expected alerts that demonstrate tuning needs; they are not detection failures.
+- **Validation limit:** This was a semantic check of the rule conditions using synthetic strings. The Sigma rule was not run through a Sigma backend, and the KQL was not executed in Microsoft Sentinel. Field mapping, parser acceptance, and behavior against actual event records remain unverified.
 - **Deployment status:** Not deployed.
-- **Next validation step:** Replay representative, authorized process-creation events in a disposable lab and document observed matches, misses, and tuning changes.
+- **Next validation step:** Validate the Sigma syntax with the intended backend and run the KQL against representative, authorized process-creation events in a disposable SIEM lab. Record parser results, matches, misses, and tuning changes.
 
 ## References
 
